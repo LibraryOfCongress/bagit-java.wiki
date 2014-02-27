@@ -29,3 +29,6 @@ mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/stagin
 13.  For drafting the release, select the appropriate tag, enter "bil 4.9.0 release" as the title, paste the version's release changes in the description and the previously generated md5 sums.
 14.  Attach both of the zips as binaries.
 15.  Click Publish Release.
+16.  Bump version and add -SNAPSHOT in pom.xml.
+17.  `git commit -am "bump to next development version"`
+18.  `git push origin master`
