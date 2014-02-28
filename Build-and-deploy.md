@@ -6,7 +6,11 @@ git rm *.zip
 cp target/*.zip .
 git add *.zip
 ```
-4.  `git commit -am "version 4.9.0"`
+4.  Commit and push:
+```
+git commit -am "version 4.9.0"
+git push
+```
 5.  Tag and push to origin:
 ```
 git tag -a bagit-4.9.0 -m "version 4.9.0"
@@ -19,6 +23,7 @@ mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/stagin
 mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ -DrepositoryId=sonatype-nexus-staging -DpomFile=pom.xml -Dfile=target/bagit-4.9.0-sources.jar -Dclassifier=sources
 mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ -DrepositoryId=sonatype-nexus-staging -DpomFile=pom.xml -Dfile=target/bagit-4.9.0-tests.jar -Dclassifier=tests
 mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ -DrepositoryId=sonatype-nexus-staging -DpomFile=pom.xml -Dfile=target/bagit-4.9.0-test-sources.jar -Dclassifier=test-sources
+mvn gpg:sign-and-deploy-file -Durl=https://oss.sonatype.org/service/local/staging/deploy/maven2/ -DrepositoryId=sonatype-nexus-staging -DpomFile=pom.xml -Dfile=target/bagit-4.9.0-bin.zip -Dclassifier=bin -Dpackaging=zip
 ```
 7.  Log into https://oss.sonatype.org/
 8.  Click Staging Repositories.
